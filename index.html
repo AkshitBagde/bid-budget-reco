@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Create Campaign – Noon Partners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;font-size:13px;color:#1a1a1a;background:#f5f5f5;min-width:1200px}
+
+/* ── TOP BAR ── */
+.topbar{height:48px;background:#fff;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;padding:0 16px;gap:12px;position:sticky;top:0;z-index:100}
+.topbar-menu{width:20px;height:20px;display:flex;flex-direction:column;justify-content:center;gap:4px;cursor:pointer}
+.topbar-menu span{height:2px;background:#555;border-radius:1px}
+.topbar-logo{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#1a1a1a}
+.topbar-logo svg{width:80px}
+.topbar-store{font-size:12px;color:#555;padding:4px 10px;border:1px solid #e0e0e0;border-radius:4px;margin-left:4px}
+.topbar-search{flex:1;max-width:320px;margin:0 auto;position:relative}
+.topbar-search input{width:100%;padding:6px 12px 6px 32px;border:1px solid #e0e0e0;border-radius:20px;font-size:12px;color:#555;outline:none;background:#f9f9f9}
+.topbar-search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:#999}
+.topbar-icons{display:flex;align-items:center;gap:14px;margin-left:auto}
+.topbar-icons svg{width:18px;height:18px;color:#555;cursor:pointer}
+.cart-badge{position:relative}
+.cart-badge .badge{position:absolute;top:-5px;right:-6px;background:#f90;color:#fff;font-size:9px;font-weight:600;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.topbar-avatar{width:28px;height:28px;border-radius:50%;background:#e8f0fe;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#4285f4;cursor:pointer}
+
+/* ── LAYOUT ── */
+.layout{display:flex;min-height:calc(100vh - 48px)}
+
+/* ── SIDEBAR ── */
+.sidebar{width:68px;background:#fff;border-right:1px solid #e8e8e8;display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px;flex-shrink:0}
+.sidebar-item{width:56px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;border-radius:8px;transition:background .15s}
+.sidebar-item:hover{background:#f5f5f5}
+.sidebar-item.active{background:#fff8f0}
+.sidebar-item svg{width:20px;height:20px;color:#888}
+.sidebar-item.active svg{color:#f90}
+.sidebar-item span{font-size:10px;color:#888;text-align:center;line-height:1.2}
+.sidebar-item.active span{color:#f90}
+.sidebar-spacer{flex:1}
+.sidebar-bottom{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0}
+.sidebar-flag{width:28px;height:28px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer}
+
+/* ── MAIN ── */
+.main{flex:1;padding:24px 32px 80px;max-width:1100px}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.page-title{font-size:18px;font-weight:600;color:#1a1a1a;display:flex;align-items:center;gap:8px}
+.badge-pill{font-size:11px;padding:2px 10px;border-radius:20px;background:#fff3e0;color:#e65100;border:1px solid #ffcc80;font-weight:500}
+.steps-indicator{display:flex;align-items:center;gap:8px;font-size:12px;color:#888}
+.steps-indicator strong{color:#1a1a1a}
+.progress-bar{width:120px;height:6px;background:#e0e0e0;border-radius:3px;overflow:hidden}
+.progress-bar-fill{height:100%;background:#f90;border-radius:3px;width:60%}
+
+/* ── SECTION ── */
+.section{margin-bottom:24px}
+.section-heading{font-size:14px;font-weight:600;color:#1a1a1a;display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.section-heading .info-icon{width:16px;height:16px;color:#aaa;cursor:pointer;flex-shrink:0}
+.section-sub{font-size:12px;color:#777;margin-bottom:14px}
+.card{background:#fff;border:1px solid #e8e8e8;border-radius:8px;padding:16px 20px}
+
+/* ── SECTION 1 – SELLER ── */
+.input-with-btn{display:flex;gap:0;border:1px solid #d0d0d0;border-radius:6px;overflow:hidden;background:#fff}
+.input-with-btn input{flex:1;padding:8px 12px;border:none;font-size:13px;color:#555;outline:none}
+.input-with-btn input::placeholder{color:#bbb}
+.add-btn{padding:8px 16px;background:#fff;border:none;border-left:1px solid #e0e0e0;color:#0070f3;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.add-btn:hover{background:#f0f7ff}
+
+/* ── SECTION 2 – PRODUCTS ── */
+.tabs-row{display:flex;gap:0;border-bottom:2px solid #e8e8e8;margin-bottom:14px}
+.tab-btn{padding:8px 16px;font-size:13px;font-weight:500;color:#888;cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-2px;display:flex;align-items:center;gap:6px;transition:all .15s}
+.tab-btn.active{color:#0070f3;border-bottom-color:#0070f3}
+.tab-btn svg{width:14px;height:14px}
+.products-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.search-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.search-input{flex:1;position:relative}
+.search-input input{width:100%;padding:7px 12px 7px 32px;border:1px solid #d0d0d0;border-radius:6px;font-size:13px;outline:none;color:#333}
+.search-input svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:#aaa}
+.filter-btn{padding:7px 14px;border:1px solid #d0d0d0;border-radius:6px;font-size:13px;color:#555;background:#fff;cursor:pointer;display:flex;align-items:center;gap:4px}
+.product-list{display:flex;flex-direction:column;gap:0;border:1px solid #e8e8e8;border-radius:6px;overflow:hidden}
+.product-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #f0f0f0;background:#fff}
+.product-row:last-child{border-bottom:none}
+.product-thumb{width:36px;height:36px;background:#f5f5f5;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-thumb img{width:100%;height:100%;object-fit:cover}
+.product-info{flex:1;min-width:0}
+.product-name{font-size:12px;color:#1a1a1a;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.product-price{font-size:12px;color:#555;margin-top:2px;display:flex;align-items:center;gap:6px}
+.express-tag{font-size:10px;padding:1px 6px;background:#ffe082;color:#b45309;border-radius:3px;font-weight:500}
+.add-row-btn{width:24px;height:24px;border:1.5px solid #0070f3;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;color:#0070f3;font-size:16px;line-height:1;background:#fff;transition:all .15s}
+.add-row-btn:hover{background:#0070f3;color:#fff}
+.remove-row-btn{width:24px;height:24px;border:none;background:none;cursor:pointer;flex-shrink:0;color:#e53935;font-size:18px;display:flex;align-items:center;justify-content:center}
+.selected-header{font-size:12px;font-weight:600;color:#555;margin-bottom:8px}
+.selected-list{display:flex;flex-direction:column;gap:0;border:1px solid #e8e8e8;border-radius:6px;overflow:hidden;max-height:260px;overflow-y:auto}
+.show-more{text-align:center;padding:8px;font-size:12px;color:#0070f3;cursor:pointer;border-top:1px solid #f0f0f0}
+
+/* ── SECTION 3 – PRICING MODEL ── */
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pricing-card{border:1.5px solid #e0e0e0;border-radius:8px;padding:14px 16px;cursor:pointer;transition:all .15s}
+.pricing-card.selected{border-color:#0070f3;background:#f0f7ff}
+.pricing-card-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.radio-dot{width:16px;height:16px;border-radius:50%;border:2px solid #ccc;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.pricing-card.selected .radio-dot{border-color:#0070f3}
+.radio-dot-inner{width:8px;height:8px;border-radius:50%;background:#0070f3;display:none}
+.pricing-card.selected .radio-dot-inner{display:block}
+.pricing-title{font-size:13px;font-weight:600;color:#1a1a1a}
+.early-badge{font-size:10px;padding:2px 8px;background:#e8f5e9;color:#2e7d32;border-radius:10px;font-weight:500;margin-left:4px}
+.pricing-desc{font-size:12px;color:#777;line-height:1.5;margin-left:24px}
+
+/* ── SECTION 4 – BIDDING STRATEGY ── */
+.strategy-list{display:flex;flex-direction:column;gap:0;border:1.5px solid #e0e0e0;border-radius:8px;overflow:hidden}
+.strategy-item{padding:14px 16px;border-bottom:1px solid #f0f0f0;cursor:pointer;display:flex;align-items:flex-start;gap:10px;transition:background .15s}
+.strategy-item:last-child{border-bottom:none;opacity:.5}
+.strategy-item.selected{border:1.5px solid #0070f3;border-radius:8px;background:#f0f7ff;margin:-1px;z-index:1}
+.strategy-title{font-size:13px;font-weight:600;color:#1a1a1a;display:flex;align-items:center;gap:6px}
+.new-badge{font-size:10px;padding:2px 7px;background:#e3f2fd;color:#0070f3;border-radius:10px;font-weight:500}
+.strategy-desc{font-size:12px;color:#777;line-height:1.5;margin-top:3px}
+.strategy-example{font-size:11px;color:#aaa;margin-top:2px}
+
+/* ── SECTION 5 – TARGETING (with bid recommendation) ── */
+.targeting-card{border:1.5px solid #0070f3;border-radius:8px;background:#f0f7ff;padding:14px 16px;margin-bottom:10px}
+.targeting-card-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.auto-title{font-size:13px;font-weight:600;color:#1a1a1a}
+.auto-desc{font-size:12px;color:#666;line-height:1.5;margin-top:2px}
+.set-default-bid{margin-top:10px;padding-top:10px;border-top:1px solid #d0e4ff}
+.set-default-label{font-size:12px;font-weight:600;color:#555;margin-bottom:6px}
+.set-default-desc{font-size:12px;color:#888;margin-bottom:10px}
+.bid-tabs{display:flex;gap:0;margin-bottom:14px;border-bottom:2px solid #e8e8e8}
+.bid-tab{padding:6px 14px;font-size:12px;font-weight:500;color:#888;cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s}
+.bid-tab.active{color:#0070f3;border-bottom-color:#0070f3}
+.bid-amount-label{font-size:12px;font-weight:500;color:#555;margin-bottom:6px}
+/* Bid input row with recommendation pill */
+.bid-input-row{display:flex;align-items:center;gap:10px}
+.bid-input-wrap{position:relative;width:460px}
+.bid-currency{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;color:#777;display:flex;align-items:center;gap:3px;pointer-events:none}
+.bid-currency svg{width:12px;height:12px}
+.bid-field{width:100%;padding:8px 12px 8px 44px;font-size:14px;font-weight:500;border:1.5px solid #d0d0d0;border-radius:6px;outline:none;background:#fff;color:#1a1a1a;transition:border-color .15s;-moz-appearance:textfield}
+.bid-field::-webkit-outer-spin-button,.bid-field::-webkit-inner-spin-button{-webkit-appearance:none}
+.bid-field:focus{border-color:#378ADD}
+.bid-field.good{border-color:#3B6D11}
+.bid-field.warn{border-color:#BA7517}
+.bid-field.red-border{border-color:#a32d2d}
+.feedback-strip{display:flex;align-items:center;gap:8px;padding:0;max-height:0;overflow:hidden;opacity:0;border-radius:6px;font-size:12px;margin-top:0;transition:max-height .28s ease,opacity .2s ease,padding .2s ease,margin .2s ease;width:460px}
+.feedback-strip.visible{max-height:100px;opacity:1;padding:10px 14px;margin-top:6px}
+.feedback-strip.warn{background:#fef9ec;border:1px solid #f6d677;color:#7c5700}
+.feedback-strip.red{background:#fff2f2;border:1px solid #f5b8b8;color:#a32d2d}
+.feedback-strip.green{background:#eaf3de;border:1px solid #c0dd97;color:#3B6D11}
+.feedback-strip svg{width:14px;height:14px;flex-shrink:0;align-self:flex-start;margin-top:2px}
+.feedback-text{flex:1;min-width:0}
+.feedback-title{font-weight:600;font-size:12px;line-height:1.4}
+.feedback-sub{font-size:11px;opacity:.9;margin-top:2px;line-height:1.4}
+.apply-btn{flex-shrink:0;margin-left:12px;padding:6px 14px;font-size:12px;font-weight:500;color:#fff;border:none;border-radius:5px;cursor:pointer;white-space:nowrap;align-self:center}
+.apply-btn:hover{opacity:.88}
+.apply-btn.amber{background:#BA7517}
+.apply-btn.danger{background:#a32d2d}
+.bid-minimum{font-size:11px;color:#aaa;margin-top:5px}
+.inline-error{font-size:12px;color:#a32d2d;font-weight:500;margin-top:5px;display:none;width:460px}
+.inline-error.visible{display:block}
+.manual-targeting{padding:14px 16px;border:1px solid #e8e8e8;border-radius:8px;background:#fff;opacity:.6}
+.manual-title{font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:4px}
+.manual-desc{font-size:12px;color:#777;line-height:1.5}
+
+/* ── SECTION 6 – NEGATIVE TARGETING ── */
+.neg-radio-row{display:flex;gap:20px;margin-bottom:12px}
+.radio-label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;cursor:pointer}
+.radio-label input[type=radio]{accent-color:#0070f3;width:14px;height:14px}
+.neg-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.neg-textarea{width:100%;height:140px;padding:10px 12px;border:1px solid #d0d0d0;border-radius:6px;font-size:12px;color:#555;resize:none;outline:none;font-family:inherit}
+.neg-textarea::placeholder{color:#bbb}
+.selected-keywords-header{font-size:12px;font-weight:600;color:#555;margin-bottom:8px}
+.keyword-list{display:flex;flex-direction:column;gap:0;border:1px solid #e8e8e8;border-radius:6px;overflow:hidden}
+.keyword-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px solid #f5f5f5;font-size:12px}
+.keyword-row:last-child{border-bottom:none}
+.keyword-name{font-weight:500;color:#1a1a1a}
+.keyword-type{color:#999;font-size:11px}
+.keyword-del{color:#e53935;cursor:pointer;font-size:16px;background:none;border:none;line-height:1}
+
+/* ── SECTION 7 – TOP OF SEARCH ── */
+.tos-field-wrap{margin-top:10px}
+.tos-label{font-size:12px;font-weight:500;color:#555;margin-bottom:4px}
+.tos-value{font-size:15px;font-weight:600;color:#1a1a1a;display:flex;align-items:center;gap:4px;margin-bottom:4px}
+.tos-hint{font-size:11px;color:#aaa}
+
+/* ── SECTION 8 – GENERAL SETTINGS (with budget recommendation) ── */
+.general-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-field{display:flex;flex-direction:column;gap:4px}
+.form-label{font-size:12px;font-weight:500;color:#555;display:flex;align-items:center;gap:4px}
+.form-input{padding:8px 12px;border:1px solid #d0d0d0;border-radius:6px;font-size:13px;color:#1a1a1a;outline:none;background:#fff;transition:border-color .15s}
+.form-input:focus{border-color:#0070f3}
+.date-input{padding:8px 12px;border:1px solid #d0d0d0;border-radius:6px;font-size:13px;color:#1a1a1a;outline:none;background:#fff;width:100%;display:flex;align-items:center;justify-content:space-between}
+.no-end-label{display:flex;align-items:center;gap:5px;font-size:12px;color:#555;cursor:pointer;margin-left:auto;flex-shrink:0}
+.no-end-label input{accent-color:#0070f3}
+.date-field-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.budget-section{margin-top:4px}
+.budget-type-row{display:flex;flex-direction:column;gap:0;border:1px solid #e0e0e0;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.budget-type-item{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;border-bottom:1px solid #f0f0f0;cursor:pointer;transition:background .15s}
+.budget-type-item:last-child{border-bottom:none}
+.budget-type-item.selected{background:#f0f7ff}
+.budget-type-title{font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:2px}
+.budget-type-desc{font-size:12px;color:#888}
+/* Budget input row with recommendation pill */
+.budget-amount-section{padding:12px 16px;border:1.5px solid #e0e0e0;border-radius:8px;background:#fff}
+.budget-amount-section.active{border-color:#0070f3;background:#f0f7ff}
+.budget-input-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.budget-input-wrap{position:relative;width:460px}
+.budget-currency{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;color:#777;display:flex;align-items:center;gap:3px;pointer-events:none}
+.budget-field{width:100%;padding:8px 12px 8px 44px;font-size:14px;font-weight:500;border:1.5px solid #d0d0d0;border-radius:6px;outline:none;background:#fff;color:#1a1a1a;transition:border-color .15s;-moz-appearance:textfield}
+.budget-field::-webkit-outer-spin-button,.budget-field::-webkit-inner-spin-button{-webkit-appearance:none}
+.budget-field:focus{border-color:#378ADD}
+.budget-field.good{border-color:#3B6D11}
+.budget-field.warn{border-color:#BA7517}
+.budget-field.red-border{border-color:#a32d2d}
+
+/* ── FOOTER ── */
+.footer-bar{position:fixed;bottom:0;left:68px;right:0;background:#fff;border-top:1px solid #e8e8e8;padding:12px 32px;display:flex;align-items:center;justify-content:flex-end;gap:10px;z-index:50}
+.btn-ghost{padding:9px 20px;font-size:13px;border:1px solid #d0d0d0;border-radius:6px;background:#fff;color:#555;cursor:pointer;font-weight:500}
+.btn-ghost:hover{background:#f5f5f5}
+.btn-draft{padding:9px 20px;font-size:13px;border:1px solid #d0d0d0;border-radius:6px;background:#fff;color:#1a1a1a;cursor:pointer;font-weight:500}
+.btn-draft:hover{background:#f5f5f5}
+.btn-launch{padding:9px 24px;font-size:13px;border:none;border-radius:6px;background:#f90;color:#fff;cursor:pointer;font-weight:600;transition:background .15s}
+.btn-launch:hover{background:#e88600}
+
+/* ── MISC ── */
+.divider{height:1px;background:#f0f0f0;margin:8px 0}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-menu"><span></span><span></span><span></span></div>
+  <div class="topbar-logo">
+    <svg viewBox="0 0 80 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="16" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#f90">noon</text>
+      <text x="38" y="16" font-family="Inter,sans-serif" font-weight="500" font-size="11" fill="#555">partners</text>
+    </svg>
+  </div>
+  <div class="topbar-store">14-356 | Sara's Store LLC ◉</div>
+  <div class="topbar-search">
+    <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <input type="text" placeholder="Type here…"/>
+  </div>
+  <div class="topbar-icons">
+    <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 20 20" fill="none"><path d="M10 2a6 6 0 016 6c0 3.5-1.5 5.5-2 7H6c-.5-1.5-2-3.5-2-7a6 6 0 016-6z" stroke="currentColor" stroke-width="1.5"/><path d="M8 15a2 2 0 004 0" stroke="currentColor" stroke-width="1.5"/></svg>
+    <div class="cart-badge">
+      <svg viewBox="0 0 20 20" fill="none"><path d="M2 3h2l2.5 10h8l2-6H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="16.5" r="1.2" fill="currentColor"/><circle cx="14" cy="16.5" r="1.2" fill="currentColor"/></svg>
+      <span class="badge">8</span>
+    </div>
+    <div class="topbar-avatar">S</div>
+  </div>
+</div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-item active">
+    <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+    <span>Campaigns</span>
+  </div>
+  <div class="sidebar-item">
+    <svg viewBox="0 0 20 20" fill="none"><path d="M10 2l2 6h6l-5 3.6 2 6L10 14l-5 3.6 2-6L2 8h6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <span>Recom-mendations</span>
+  </div>
+  <div class="sidebar-item">
+    <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 5V4a4 4 0 018 0v1" stroke="currentColor" stroke-width="1.5"/></svg>
+    <span>Budget</span>
+  </div>
+  <div class="sidebar-item">
+    <svg viewBox="0 0 20 20" fill="none"><path d="M10 2v16M2 10h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span>Payouts</span>
+  </div>
+  <div class="sidebar-item">
+    <svg viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h10M3 15h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span>Various</span>
+  </div>
+  <div class="sidebar-spacer"></div>
+  <div class="sidebar-bottom">
+    <div class="sidebar-item">
+      <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 7v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Settings</span>
+    </div>
+    <div class="sidebar-flag">🇦🇪</div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <div class="page-header">
+    <div class="page-title">Create Campaign <span class="badge-pill">Product Ad</span></div>
+    <div class="steps-indicator">
+      <span>Steps <strong>3 of 5</strong></span>
+      <div class="progress-bar"><div class="progress-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 1 ── -->
+  <div class="section">
+    <div class="section-heading">
+      1. Seller Selection*
+      <svg class="info-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor"/></svg>
+    </div>
+    <div class="section-sub">Select the partners whose products you want to advertise in this campaign.</div>
+    <div class="card">
+      <div style="font-size:12px;font-weight:600;color:#555;margin-bottom:8px">Enter Partner IDs</div>
+      <div class="input-with-btn">
+        <input type="text" placeholder="Enter Partner ID (numbers only)"/>
+        <button class="add-btn">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Add Seller
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2 ── -->
+  <div class="section">
+    <div class="section-heading">
+      2. Product Selection*
+      <svg class="info-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor"/></svg>
+    </div>
+    <div class="card">
+      <div class="tabs-row">
+        <button class="tab-btn active">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Manual Selection
+        </button>
+        <button class="tab-btn">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M2 3h10M2 7h6M2 11h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Bulk Upload
+        </button>
+      </div>
+      <div class="products-layout">
+        <div>
+          <div class="search-row">
+            <div class="search-input">
+              <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.3"/><path d="M11 11l2.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              <input type="text" placeholder="Search by SKU name"/>
+            </div>
+            <button class="filter-btn">Filter ▾</button>
+          </div>
+          <div class="product-list">
+            <div class="product-row"><div class="product-thumb" style="background:#f0f4ff"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#9aa5d6" stroke-width="1.2"/></svg></div><div class="product-info"><div class="product-name">Acti-Repair Cica Cream, Repairing and soothing cream, for face &amp; body</div><div class="product-price">₿ 3,800.00 <span class="express-tag">express</span></div></div><div class="add-row-btn">+</div></div>
+            <div class="product-row"><div class="product-thumb" style="background:#f0f4ff"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#9aa5d6" stroke-width="1.2"/></svg></div><div class="product-info"><div class="product-name">Acti-Repair Cica Cream, Repairing and soothing cream, for face &amp; body</div><div class="product-price">₿ 3,800.00 <span class="express-tag">express</span></div></div><div class="add-row-btn">+</div></div>
+            <div class="product-row"><div class="product-thumb" style="background:#f0f4ff"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#9aa5d6" stroke-width="1.2"/></svg></div><div class="product-info"><div class="product-name">Acti-Repair Cica Cream, Repairing and soothing cream, for face &amp; body</div><div class="product-price">₿ 3,300.00 <span class="express-tag">express</span></div></div><div class="add-row-btn">+</div></div>
+            <div class="product-row"><div class="product-thumb" style="background:#f0f4ff"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#9aa5d6" stroke-width="1.2"/></svg></div><div class="product-info"><div class="product-name">Acti-Repair Cica Cream, Repairing and soothing cream, for face &amp; body</div><div class="product-price">₿ 3,300.00 <span class="express-tag">express</span></div></div><div class="add-row-btn">+</div></div>
+            <div class="product-row"><div class="product-thumb" style="background:#f0f4ff"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#9aa5d6" stroke-width="1.2"/></svg></div><div class="product-info"><div class="product-name">Acti-Repair Cica Cream, Repairing and soothing cream, for face &amp; body</div><div class="product-price">₿ 3,300.00 <span class="express-tag">express</span></div></div><div class="add-row-btn">+</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="selected-header">3 Products Selected</div>
+          <div class="selected-list">
+            <div class="product-row"><div class="product-thumb" style="background:#f0f4ff"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#9aa5d6" stroke-width="1.2"/></svg></div><div class="product-info"><div class="product-name">Acti-Repair Cica Cream, Repairing and soothing cream, for face &amp; body</div><div class="product-price">₿ 3,800.00 <span class="express-tag">express</span></div></div><button class="remove-row-btn">×</button></div>
+            <div class="product-row"><div class="product-thumb" style="background:#f0f4ff"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#9aa5d6" stroke-width="1.2"/></svg></div><div class="product-info"><div class="product-name">Acti-Repair Cica Cream, Repairing and soothing cream, for face &amp; body</div><div class="product-price">₿ 3,800.00 <span class="express-tag">express</span></div></div><button class="remove-row-btn">×</button></div>
+            <div class="product-row"><div class="product-thumb" style="background:#f0f4ff"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#9aa5d6" stroke-width="1.2"/></svg></div><div class="product-info"><div class="product-name">Acti-Repair Cica Cream, Repairing and soothing cream, for face &amp; body</div><div class="product-price">₿ 3,800.00 <span class="express-tag">express</span></div></div><button class="remove-row-btn">×</button></div>
+            <div class="product-row"><div class="product-thumb" style="background:#f0f4ff"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#9aa5d6" stroke-width="1.2"/></svg></div><div class="product-info"><div class="product-name">Acti-Repair Cica Cream, Repairing and soothing cream, for face &amp; body</div><div class="product-price">₿ 3,800.00 <span class="express-tag">express</span></div></div><button class="remove-row-btn">×</button></div>
+            <div class="product-row"><div class="product-thumb" style="background:#f0f4ff"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="#9aa5d6" stroke-width="1.2"/></svg></div><div class="product-info"><div class="product-name">Acti-Repair Cica Cream, Repairing and soothing cream, for face &amp; body</div><div class="product-price">₿ 3,800.00 <span class="express-tag">express</span></div></div><button class="remove-row-btn">×</button></div>
+          </div>
+          <div class="show-more">— show more —</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 3 ── -->
+  <div class="section">
+    <div class="section-heading">
+      3. Pricing Model*
+      <svg class="info-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor"/></svg>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card selected">
+        <div class="pricing-card-header">
+          <div class="radio-dot"><div class="radio-dot-inner"></div></div>
+          <div class="pricing-title">Cost Per Sale (CPS) <span class="early-badge">Early Access</span></div>
+        </div>
+        <div class="pricing-desc">Pay only when you make a sale. Ideal for sellers who want to minimise risk and operational overhead.</div>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-card-header">
+          <div class="radio-dot"></div>
+          <div class="pricing-title">Cost Per Click (CPC)</div>
+        </div>
+        <div class="pricing-desc">Pay for each click on your ad. Ideal if you want more control and flexibility to optimise performance.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 4 ── -->
+  <div class="section">
+    <div class="section-heading">
+      4. Bidding Strategy*
+      <svg class="info-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor"/></svg>
+    </div>
+    <div class="strategy-list">
+      <div class="strategy-item selected">
+        <div class="radio-dot" style="margin-top:2px"><div class="radio-dot-inner"></div></div>
+        <div>
+          <div class="strategy-title">Dynamic Bid (Up &amp; Down) <span class="new-badge">New</span></div>
+          <div class="strategy-desc">We bid up to 2x for top placements and scale back during low competition.</div>
+          <div class="strategy-example">Example: ₿ 1.00 may raise to ₿ 2.00 for high-value placements or may drop to the minimum.</div>
+        </div>
+      </div>
+      <div class="strategy-item">
+        <div class="radio-dot" style="margin-top:2px"></div>
+        <div>
+          <div class="strategy-title">Dynamic Bid (Down only)</div>
+          <div class="strategy-desc">We lower your bids when competition is low.</div>
+          <div class="strategy-example">Example: ₿ 1.00 may drop to ₿ 0.10 for low-probability clicks but never exceed ₿ 1.00.</div>
+        </div>
+      </div>
+      <div class="strategy-item">
+        <div class="radio-dot" style="margin-top:2px"></div>
+        <div>
+          <div class="strategy-title">Fixed</div>
+          <div class="strategy-desc">We will use your exact bid and not make any real-time changes.</div>
+          <div class="strategy-example">Example: With a ₿ 1.00 bid, you always bid ₿ 1.00 regardless of conversion likelihood.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 5 – TARGETING (BID RECOMMENDATION) ── -->
+  <div class="section">
+    <div class="section-heading">
+      5. Targeting*
+      <svg class="info-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor"/></svg>
+    </div>
+
+    <!-- Auto Targeting – selected -->
+    <div class="targeting-card">
+      <div class="targeting-card-header">
+        <div class="radio-dot" style="margin-top:2px;flex-shrink:0"><div class="radio-dot-inner"></div></div>
+        <div>
+          <div class="auto-title">Auto Targeting</div>
+          <div class="auto-desc">Auto Targeting uses Noon's data and algorithms to automatically match your ads with the most relevant audience, saving you time while maximising reach and performance.</div>
+        </div>
+      </div>
+
+      <div class="set-default-bid">
+        <div class="set-default-label">Set Default Bid</div>
+        <div class="set-default-desc">This can be adjusted later in real-time based on your chosen bidding strategy.</div>
+        <div class="bid-tabs">
+          <button class="bid-tab active">Default Bid Amount</button>
+          <button class="bid-tab">Default Bid by placement</button>
+        </div>
+        <div class="bid-amount-label">Bid Amount</div>
+        <div class="bid-input-wrap">
+            <div class="bid-currency">
+              <svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" stroke="currentColor" stroke-width="1"/><path d="M4 6h4M6 4v4" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+              ₿
+            </div>
+            <input class="bid-field good" id="bid-input" type="number" min="0" step="0.01" value="1.14"/>
+          </div>
+        <div class="inline-error" id="bid-inline-error"></div>
+        <div class="feedback-strip" id="bid-feedback"></div>
+        <div class="bid-minimum">Minimum is ₿0.21</div>
+      </div>
+    </div>
+
+    <!-- Manual Targeting – inactive -->
+    <div class="manual-targeting">
+      <div style="display:flex;align-items:flex-start;gap:10px">
+        <div class="radio-dot" style="margin-top:2px;flex-shrink:0"></div>
+        <div>
+          <div class="manual-title">Manual Targeting</div>
+          <div class="manual-desc">Manual Targeting lets you take full control of your ad reach by selecting specific keywords or categories, ensuring your campaign is shown to the most relevant audience.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 6 ── -->
+  <div class="section">
+    <div class="section-heading">
+      6. Negative Targeting (Optional)
+      <svg class="info-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor"/></svg>
+    </div>
+    <div class="section-sub">Exclude specific keywords to prevent your ads from appearing in irrelevant searches. You can add up to 20 Exact and 20 Phrase negative targets.</div>
+    <div class="neg-radio-row">
+      <label class="radio-label"><input type="radio" name="neg" checked/> Exact</label>
+      <label class="radio-label"><input type="radio" name="neg"/> Phrase</label>
+    </div>
+    <div class="neg-layout">
+      <textarea class="neg-textarea" placeholder="Enter a comma separated keyword list (eg: Headphones, Earbuds, Airpods)"></textarea>
+      <div>
+        <div class="selected-keywords-header">8 Keywords selected</div>
+        <div class="keyword-list">
+          <div class="keyword-row"><div><div class="keyword-name">Electronics &amp; Mobile</div><div class="keyword-type">Match: Exact</div></div><button class="keyword-del">🗑</button></div>
+          <div class="keyword-row"><div><div class="keyword-name">Electronics &amp; Mobile</div><div class="keyword-type">Match: Exact</div></div><button class="keyword-del">🗑</button></div>
+          <div class="keyword-row"><div><div class="keyword-name">Electronics &amp; Mobile</div><div class="keyword-type">Match: Exact</div></div><button class="keyword-del">🗑</button></div>
+          <div class="keyword-row"><div><div class="keyword-name">Electronics &amp; Mobile</div><div class="keyword-type">Match: Exact</div></div><button class="keyword-del">🗑</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 7 ── -->
+  <div class="section">
+    <div class="section-heading">
+      7. Top of Search Placement Bidding (Optional)
+      <svg class="info-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor"/></svg>
+    </div>
+    <div class="section-sub">Boost your base bid by up to 900% to compete for top of search placements.</div>
+    <div class="card">
+      <div class="tos-label">Bid Percentage</div>
+      <div class="tos-value">300%</div>
+      <div class="tos-hint">e.g. ₿ 1.00 bid will be ₿ 4.00 bid for the top of search</div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 8 – GENERAL SETTINGS (BUDGET RECOMMENDATION) ── -->
+  <div class="section">
+    <div class="section-heading">
+      8. General Settings*
+      <svg class="info-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor"/></svg>
+    </div>
+    <div class="card">
+      <div class="general-grid">
+        <div class="form-field">
+          <div class="form-label">Campaign Name</div>
+          <input class="form-input" type="text" value="Ramadan 2026 Campaign"/>
+        </div>
+        <div class="form-field">
+          <div class="form-label">Marketplace</div>
+          <input class="form-input" type="text" value="NOON"/>
+        </div>
+        <div class="form-field">
+          <div class="form-label">Start Date</div>
+          <input class="form-input" type="text" value="20/06/2025" placeholder="DD/MM/YYYY"/>
+        </div>
+        <div class="form-field">
+          <div class="date-field-header">
+            <div class="form-label">End Date</div>
+            <label class="no-end-label"><input type="checkbox"/> No End Date</label>
+          </div>
+          <input class="form-input" type="text" value="20/06/2025" placeholder="DD/MM/YYYY"/>
+        </div>
+      </div>
+
+      <div class="budget-section">
+        <!-- Shared Budget option (unselected) -->
+        <div class="budget-type-row" style="margin-bottom:12px">
+          <div class="budget-type-item" style="opacity:.6">
+            <div class="radio-dot" style="flex-shrink:0;margin-top:2px"></div>
+            <div>
+              <div class="budget-type-title">Shared Budget</div>
+              <div class="budget-type-desc">Distribute budget across multiple campaigns.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campaign Budget option (selected) -->
+        <div class="budget-amount-section active">
+          <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px">
+            <div class="radio-dot" style="flex-shrink:0;margin-top:2px"><div class="radio-dot-inner"></div></div>
+            <div>
+              <div class="budget-type-title">Campaign Budget</div>
+              <div class="budget-type-desc">Set a dedicated budget for this campaign.</div>
+            </div>
+          </div>
+
+          <div style="padding-left:26px">
+            <div class="form-label" style="margin-bottom:6px">
+              Maximum Daily Budget
+              <svg class="info-icon" style="width:13px;height:13px" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M8 7v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r=".75" fill="currentColor"/></svg>
+            </div>
+            <div class="budget-input-wrap">
+                <div class="budget-currency">
+                  <svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" stroke="currentColor" stroke-width="1"/><path d="M4 6h4M6 4v4" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+                  ₿
+                </div>
+                <input class="budget-field good" id="budget-input" type="number" min="0" step="1" value="3000"/>
+              </div>
+            <div class="inline-error" id="budget-inline-error"></div>
+            <div class="feedback-strip" id="budget-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+</div><!-- /layout -->
+
+<!-- FOOTER -->
+<div class="footer-bar">
+  <button class="btn-ghost">Cancel &amp; Go Back</button>
+  <button class="btn-draft">Save As Draft</button>
+  <button class="btn-launch">Launch Campaign</button>
+</div>
+
+<script>
+const BID_REC = 1.14, BID_MIN = 0.21;
+const BUDGET_REC = 3000, BUDGET_MIN = 5;
+
+function iconSVG(type) {
+  const d = {
+    warn:  `<path d="M7 3.5v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="7" cy="10" r=".8" fill="currentColor"/><path d="M1.5 12.5l5.5-10 5.5 10z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/>`,
+    green: `<path d="M2 7l4 4 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`
+  };
+  return `<svg viewBox="0 0 14 14" fill="none">${d[type]}</svg>`;
+}
+
+function showAmberBox(feedbackEl, labels, recLabel, applyId) {
+  feedbackEl.className = 'feedback-strip warn visible';
+  feedbackEl.innerHTML = iconSVG('warn') +
+    `<div class="feedback-text">
+      <div class="feedback-title">${labels.warnTitle}</div>
+      <div class="feedback-sub">${labels.warnSub}</div>
+    </div>
+    <button class="apply-btn amber" id="${applyId}">Apply ₿${recLabel}</button>`;
+}
+
+function evaluate(inputEl, errorEl, feedbackEl, rec, minVal, labels, applyId) {
+  const raw = inputEl.value.trim();
+  inputEl.classList.remove('good', 'warn', 'red-border');
+  errorEl.className = 'inline-error';
+  errorEl.textContent = '';
+
+  const recLabel = rec >= 100 ? rec.toLocaleString('en-IN') : rec.toFixed(2);
+  const minLabel = minVal >= 100 ? minVal.toLocaleString('en-IN') : minVal.toFixed(2);
+
+  // Empty — red inline error + amber box (same as below-min)
+  if (raw === '' || isNaN(parseFloat(raw))) {
+    inputEl.classList.add('red-border');
+    errorEl.className = 'inline-error visible';
+    errorEl.textContent = `Minimum allowed ${labels.unit} is ₿${minLabel}`;
+    showAmberBox(feedbackEl, labels, recLabel, applyId);
+    const btn = document.getElementById(applyId);
+    if (btn) btn.onclick = function() {
+      inputEl.value = rec >= 100 ? rec : rec.toFixed(2);
+      evaluate(inputEl, errorEl, feedbackEl, rec, minVal, labels, applyId);
+    };
+    return;
+  }
+
+  const val = parseFloat(raw);
+  const eps = rec * 0.001;
+
+  if (val < minVal) {
+    // Red inline text + same amber box copy as below-rec
+    inputEl.classList.add('red-border');
+    errorEl.className = 'inline-error visible';
+    errorEl.textContent = `Minimum allowed ${labels.unit} is ₿${minLabel}`;
+    showAmberBox(feedbackEl, labels, recLabel, applyId);
+
+  } else if (Math.abs(val - rec) < eps) {
+    // Green box
+    inputEl.classList.add('good');
+    feedbackEl.className = 'feedback-strip green visible';
+    feedbackEl.innerHTML = iconSVG('green') +
+      `<div class="feedback-text">
+        <div class="feedback-title">${labels.greenTitle}</div>
+        <div class="feedback-sub">${labels.greenSub}</div>
+      </div>`;
+
+  } else if (val > rec) {
+    // Neutral — no message
+    feedbackEl.className = 'feedback-strip';
+    feedbackEl.innerHTML = '';
+
+  } else {
+    // Amber — between min and rec
+    inputEl.classList.add('warn');
+    showAmberBox(feedbackEl, labels, recLabel, applyId);
+  }
+
+  const btn = document.getElementById(applyId);
+  if (btn) btn.onclick = function() {
+    inputEl.value = rec >= 100 ? rec : rec.toFixed(2);
+    evaluate(inputEl, errorEl, feedbackEl, rec, minVal, labels, applyId);
+  };
+}
+
+const bidLabels = {
+  unit: 'bid',
+  greenTitle: 'Recommended bid applied.',
+  greenSub: 'Your campaign is set for best results.',
+  warnTitle: 'Higher bid helps you to get better slots.',
+  warnSub: 'Apply recommended bid for good results.'
+};
+const budgetLabels = {
+  unit: 'budget',
+  greenTitle: 'Recommended budget applied.',
+  greenSub: 'Your campaign will run all day.',
+  warnTitle: 'Higher budget keeps your ads active all day.',
+  warnSub: 'Apply recommended budget for good results.'
+};
+
+const bI  = document.getElementById('bid-input');
+const bE  = document.getElementById('bid-inline-error');
+const bF  = document.getElementById('bid-feedback');
+const buI = document.getElementById('budget-input');
+const buE = document.getElementById('budget-inline-error');
+const buF = document.getElementById('budget-feedback');
+
+bI.addEventListener('input',  function(){ evaluate(this, bE,  bF,  BID_REC,    BID_MIN,    bidLabels,    'apply-bid'); });
+buI.addEventListener('input', function(){ evaluate(this, buE, buF, BUDGET_REC, BUDGET_MIN, budgetLabels, 'apply-budget'); });
+
+// trigger on load so initial states are correct
+evaluate(bI,  bE,  bF,  BID_REC,    BID_MIN,    bidLabels,    'apply-bid');
+evaluate(buI, buE, buF, BUDGET_REC, BUDGET_MIN, budgetLabels, 'apply-budget');
+</script>
+</body>
+</html>
